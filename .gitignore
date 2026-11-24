@@ -45,6 +45,8 @@ dash_check.txt
 
 # Config with secrets
 config.json
+mt5_credentials.json
+.env
 telegram_bot_token.txt
 *.key
 *.pem

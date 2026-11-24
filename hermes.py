@@ -45,9 +45,7 @@ def log_to_file(message):
         pass
 
 # Configuration
-LOGIN = 561112
-PASSWORD = "J@j9bdbgyfn"
-SERVER = "FHXmarkets-Trade"
+# MT5 login is local: see mt5_login.py / mt5_credentials.json (never committed)
 COMMENT = "HERMES"
 
 SYMBOLS = {
@@ -82,7 +80,8 @@ log_to_file("GBrain initialized for faster and smoother learning")
 print("� NEW: Candlestick Mastery from The Candlestick Trading Bible (Audiobook) - strong patterns now enable faster, more accurate M1 scalps with confluence")
 
 # Initialize MT5
-if not mt5.initialize(login=LOGIN, password=PASSWORD, server=SERVER):
+from mt5_login import connect as mt5_connect
+if not mt5_connect():
     print("MT5 initialize failed:", mt5.last_error())
     quit()
 
