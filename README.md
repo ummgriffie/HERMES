@@ -13,11 +13,16 @@ This repository is the program only. It does not include broker passwords, API k
 
 ## Install
 
+The largest source files are stored in `trading_bot/_parts` so they can be published exactly. Join them once after clone:
+
 ```bat
+py -3 assemble_program.py
 py -3 -m pip install -r requirements.txt
 cd trading_bot
 copy mt5_credentials.example.json mt5_credentials.json
 ```
+
+`assemble_program.py` writes `hermes.py`, the dashboard, and the Coinbase engine. It checks each file's byte count. Run it again if those files are missing.
 
 Edit `mt5_credentials.json` and put your login number and server name. Leave `password` empty if MetaTrader is already logged in on that PC. Do not commit that file.
 
