@@ -216,23 +216,37 @@ def attach(positions, path, now=None):
 
 
 def _check():
+    # Under $1 after a long hold is a lagger, not a runner. The GBPCHF close.
     slow = classify(0.74, 117.5 * 60, [{"t": 0, "p": 0.2}, {"t": 3600, "p": 0.74}], now=117.5 * 60)
     assert slow["role"] == "lagger" and slow["pace"] is None, slow
+    assert "not a runner" in slow["why"].lower() or "does not make it a runner" in slow["why"]
+
+    # Rising profit over a long hold is a runner. Time does not demote it.
     climb = []
     for i, p in enumerate((0.2, 0.8, 1.4, 2.2, 3.1, 4.0)):
         climb.append({"t": i * 1200, "p": p})
     held = classify(4.0, 100 * 60, climb, now=100 * 60)
     assert held["role"] == "runner" and held["pace"] == "extended", held
     assert held["hold"] == "runner"
+
+    # A fast rise is still a runner, and the pace says so.
     fast = classify(2.40, 4 * 60, [{"t": 100, "p": 0.1}, {"t": 200, "p": 2.4}], now=240)
     assert fast["role"] == "runner" and fast["pace"] == "rapid", fast
+
+    # Just placed, under $1: fresh. Not a lagger yet.
     new = classify(0.20, 5 * 60, [{"t": 0, "p": 0.2}], now=300)
     assert new["role"] == "fresh", new
+
+    # Gave back the rise: not a runner. Young, so not a lagger either.
     back = classify(1.20, 12 * 60, [{"t": 0, "p": 0.2}, {"t": 120, "p": 2.4}, {"t": 400, "p": 1.2}], now=720)
     assert back["role"] == "fresh" and back["pace"] is None, back
+
+    # A flat $3 for a long time is a lagger. Profit that is not rising is not a runner.
     flat = [{"t": i * 60, "p": 3.0} for i in range(40)]
     stalled = classify(3.0, 40 * 60, flat, now=40 * 60)
     assert stalled["role"] == "lagger", stalled
+
+    # Seat: a runner is never the one freed. A lagger under $1 is never freed.
     roles = [
         {"ticket": 1, "role": "runner", "profit": 6.0, "at_target": True, "age_sec": 4000},
         {"ticket": 2, "role": "lagger", "profit": 0.74, "at_target": True, "age_sec": 7000},
@@ -242,6 +256,7 @@ def _check():
     ]
     assert seat_ticket(roles, 5.0) == 5, seat_ticket(roles, 5.0)
     assert seat_ticket(roles[:3], 5.0) is None
+
     print("TRADE_ROLE_OK")
 
 
