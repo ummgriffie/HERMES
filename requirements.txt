@@ -1,5 +1,4 @@
-streamlit
-yfinance
+MetaTrader5
+numpy
 pandas
-plotly
-python-dotenv
+cryptography
