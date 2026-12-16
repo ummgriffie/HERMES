@@ -1,0 +1,124 @@
+{
+  "adverse_cap_closes": false,
+  "band_zone_pct": 0.2,
+  "basket_floor_usd": 50.0,
+  "basket_size": 1,
+  "chase_touches": 4,
+  "compound_rate": 0.25,
+  "daily_ceiling_usd": 1100.0,
+  "entry_cooldown_s": 45,
+  "graduate_balance_usd": 75.0,
+  "index_first_enabled": false,
+  "index_margin_reserve_usd": 8.0,
+  "ladder_max_lot": 0.5,
+  "ladder_usd_per_step": 30.0,
+  "max_adverse_usd": 1.5,
+  "max_open_trades": 30,
+  "micro_bar_usd": 0.4,
+  "micro_below_usd": 25.0,
+  "micro_reach_max_atr": 5.0,
+  "min_winner_usd": 5.0,
+  "pullback_enabled": true,
+  "pullback_extension_atr": 1.0,
+  "pullback_lookback": 15,
+  "pullback_min_slope_atr": 0.25,
+  "pullback_slope_bars": 10,
+  "pullback_touch_atr": 0.25,
+  "quick_bank_enabled": true,
+  "quick_bank_usd": 5.1,
+  "quick_bank_window_min": 10,
+  "safe_trail_atr_mult": 1.5,
+  "scan_interval_s": 4,
+  "small_account_enabled": true,
+  "small_reach_max_atr": 3.0,
+  "stop_lock_usd": 6.5,
+  "symbols": {
+    "AUDUSD#": {
+      "enabled": true,
+      "lot": 0.05,
+      "max_spread": 30
+    },
+    "BRNUSD#": {
+      "enabled": true,
+      "lot": 0.1,
+      "max_spread": 80
+    },
+    "CADCHF#": {
+      "enabled": true,
+      "lot": 0.05,
+      "max_spread": 30
+    },
+    "DJIUSD#": {
+      "enabled": false,
+      "lot": 0.1,
+      "max_spread": 400
+    },
+    "EURCHF#": {
+      "enabled": true,
+      "lot": 0.05,
+      "max_spread": 30
+    },
+    "EURUSD#": {
+      "enabled": true,
+      "lot": 0.05,
+      "max_spread": 30
+    },
+    "GBPCHF#": {
+      "enabled": true,
+      "lot": 0.05,
+      "max_spread": 30
+    },
+    "GBPJPY#": {
+      "enabled": true,
+      "lot": 0.05,
+      "max_spread": 40
+    },
+    "GBPUSD#": {
+      "enabled": true,
+      "lot": 0.05,
+      "max_spread": 30
+    },
+    "NDXUSD#": {
+      "enabled": false,
+      "lot": 0.1,
+      "max_spread": 350
+    },
+    "NZDCHF#": {
+      "enabled": true,
+      "lot": 0.05,
+      "max_spread": 30
+    },
+    "SOLUSD": {
+      "enabled": true,
+      "lot": 0.5,
+      "max_spread": 50
+    },
+    "SPXUSD#": {
+      "enabled": false,
+      "lot": 0.1,
+      "max_spread": 300
+    },
+    "USDCHF#": {
+      "enabled": true,
+      "lot": 0.05,
+      "max_spread": 30
+    },
+    "USDJPY#": {
+      "enabled": true,
+      "lot": 0.05,
+      "max_spread": 30
+    },
+    "WTIUSD#": {
+      "enabled": true,
+      "lot": 0.1,
+      "max_spread": 80
+    },
+    "XAUUSD#": {
+      "enabled": true,
+      "lot": 0.02,
+      "max_spread": 400
+    }
+  },
+  "take_profit_floor_usd": 5.0,
+  "trail_buffer_usd": 0.2
+}
