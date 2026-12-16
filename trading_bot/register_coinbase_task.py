@@ -7,7 +7,23 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-PY = os.environ.get("HERMES_PYTHON") or sys.executable
+def python_exe():
+    """Python on this PC. HERMES_PYTHON overrides it. No path from another machine."""
+    override = os.environ.get("HERMES_PYTHON", "").strip().strip('"')
+    if override and os.path.isfile(override):
+        return override
+    exe = getattr(sys, "executable", "") or ""
+    if exe and os.path.isfile(exe) and os.path.basename(exe).lower() != "pythonw.exe":
+        return exe
+    local = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Python", "Python312", "python.exe")
+    if os.path.isfile(local):
+        return local
+    if exe and os.path.isfile(exe):
+        return exe
+    return "python"
+
+
+PY = python_exe()
 SCRIPT = os.path.join(ROOT, "run_coinbase_live.py")
 TASK = "HERMES Coinbase Live"
 

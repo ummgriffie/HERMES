@@ -13,20 +13,21 @@ This repository is the program only. It does not include broker passwords, API k
 
 ## Install
 
-The largest source files are stored in `trading_bot/_parts` so they can be published exactly. Join them once after clone:
-
 ```bat
-py -3 assemble_program.py
+git clone https://github.com/ummgriffie/HERMES.git
+cd HERMES
 py -3 -m pip install -r requirements.txt
 cd trading_bot
 copy mt5_credentials.example.json mt5_credentials.json
 ```
 
-`assemble_program.py` writes `hermes.py`, the dashboard, and the Coinbase engine. It checks each file's byte count. Run it again if those files are missing.
+The source files are in the repository. There is no assemble step.
 
 Edit `mt5_credentials.json` and put your login number and server name. Leave `password` empty if MetaTrader is already logged in on that PC. Do not commit that file.
 
-Symbol names in `hermes_settings.json` use this broker's suffix, for example `EURUSD#`. If your broker uses `EURUSD` with no suffix, change the names in the dashboard or in that file before you start.
+Symbol names in `hermes_settings.json` use a broker suffix, for example `EURUSD#`. If your broker uses `EURUSD` with no suffix, change the names in the dashboard or in that file before you start.
+
+If Python is not on PATH, set `HERMES_PYTHON` to the full path of `python.exe` before you start.
 
 ## Start
 
@@ -49,11 +50,11 @@ The PC has to stay on. Closing the MetaTrader window does not have to stop the b
 
 - MetaTrader: log into your account in the terminal, then start HERMES. It attaches to the terminal that is already open. It does not use anyone else's login.
 - Coinbase: enter your key in the dashboard on your machine. That writes `coinbase_keys.json` locally. That file is gitignored. Never commit it.
-- Phone link outside your Wi-Fi is optional. Set `HERMES_PHONE_URL` only if you have your own tunnel. Do not point it at someone else's address.
+- Phone link outside your Wi-Fi is optional. Set `HERMES_PHONE_URL` to your own tunnel address. Do not point it at someone else's address.
 
 ## HERMES1
 
-`trading_bot/HERMES1` is the same program as an MT5 Expert Advisor, one symbol per chart, on whatever account that terminal is logged into. Read `trading_bot/HERMES1/README.txt`.
+`trading_bot/HERMES1` is the same program as an MT5 Expert Advisor, one symbol per chart, on whatever account that terminal is logged into. Read `trading_bot/HERMES1/README.txt`. Set Engine folder to your `trading_bot` folder. There is no default path.
 
 ## Do not commit
 

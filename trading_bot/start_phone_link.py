@@ -3,17 +3,34 @@ import json
 import os
 import re
 import subprocess
+import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PY = os.environ.get("HERMES_PYTHON") or "py"
+def python_exe():
+    """Python on this PC. HERMES_PYTHON overrides it. No path from another machine."""
+    override = os.environ.get("HERMES_PYTHON", "").strip().strip('"')
+    if override and os.path.isfile(override):
+        return override
+    exe = getattr(sys, "executable", "") or ""
+    if exe and os.path.isfile(exe) and os.path.basename(exe).lower() != "pythonw.exe":
+        return exe
+    local = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Python", "Python312", "python.exe")
+    if os.path.isfile(local):
+        return local
+    if exe and os.path.isfile(exe):
+        return exe
+    return "python"
+
+
+PY = python_exe()
 GATE = os.path.join(HERE, "dashboard_gate.py")
 CLOUD = os.path.join(HERE, "hermes_live", "cloudflared.exe")
 LOG = os.path.join(HERE, "phone_tunnel.log")
 LINK = os.path.join(HERE, "phone_link.txt")
 TOKEN = os.path.join(HERE, "dashboard_remote.json")
 CONFIG = os.path.join(HERE, "hermes_tunnel.yml")
-PERMANENT_URL = os.environ.get("HERMES_PHONE_URL", "")
+PERMANENT_URL = os.environ.get("HERMES_PHONE_URL", "").strip()
 
 
 def credentials_ok():

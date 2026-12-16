@@ -4,7 +4,7 @@ shelve the ones that did, so capital is not parked in a coin that stays underwat
 Nothing here sells anything. HERMES closes only in profit, so the defence is at the door:
   1. scan(candles)       reads a coin's 5-minute bars and says whether it looks rugged
   2. shelve / shelved    a flagged coin is refused for a cooldown, shared by paper and live
-  3. watch_held(...)     a held position that sinks hard is labelled \"rug\" and shelved for longer,
+  3. watch_held(...)     a held position that sinks hard is labelled "rug" and shelved for longer,
                          so it is never bought again while it waits to recover into profit
 
 The checks are all on bars the engine already fetches, so there are no new API calls.

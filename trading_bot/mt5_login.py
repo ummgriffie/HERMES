@@ -22,7 +22,7 @@ import time
 import MetaTrader5 as mt5
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TERMINAL = r"C:\\Program Files\\MetaTrader 5\\terminal64.exe"
+TERMINAL = r"C:\Program Files\MetaTrader 5\terminal64.exe"
 START_INI = os.path.join(HERE, "hermes_mt5.ini")
 LOCK_PATH = os.path.join(HERE, ".mt5_auth.lock")
 PLACEHOLDERS = {

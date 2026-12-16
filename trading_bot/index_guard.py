@@ -24,7 +24,7 @@ MIN_M15_BARS = 105
 
 
 def _m15_votes(c):
-    """(ma_vote, price_vote): each \"UP\", \"DOWN\", \"FLAT\" or None. c = closed M15 closes, oldest first."""
+    """(ma_vote, price_vote): each "UP", "DOWN", "FLAT" or None. c = closed M15 closes, oldest first."""
     try:
         c = np.asarray(c, dtype=float)
     except (TypeError, ValueError):
@@ -40,7 +40,7 @@ def _m15_votes(c):
 
 
 def trend_verdict(side, m15_closes, h1_trend):
-    """(ok, why). h1_trend is \"UP\", \"DOWN\", \"FLAT\" or None (htf_trend.trend_from_closes)."""
+    """(ok, why). h1_trend is "UP", "DOWN", "FLAT" or None (htf_trend.trend_from_closes)."""
     if not ENABLED:
         return True, "index guard off"
     side = str(side).upper()

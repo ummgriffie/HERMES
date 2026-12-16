@@ -12,7 +12,7 @@
 int ShellExecuteW(int hwnd, string lpOperation, string lpFile, string lpParameters, string lpDirectory, int nShowCmd);
 #import
 
-input string InpEngineFolder = "C:\\Users\\conta\\AppData\\Roaming\\ai.skynet.harness\\workspaces\\hermes\\trading_bot"; // Folder that contains hermes1.py
+input string InpEngineFolder = ""; // Folder that contains hermes1.py. Set this to your trading_bot folder.
 
 string g_key;
 string g_status = "starting";
@@ -139,6 +139,12 @@ int OnInit()
    if(AccountInfoInteger(ACCOUNT_LOGIN) <= 0)
    {
       g_status = "Not logged into an account. HERMES1 will not pick one.";
+      Paint();
+      return INIT_FAILED;
+   }
+   if(StringLen(InpEngineFolder) < 3)
+   {
+      g_status = "Set Engine folder to your trading_bot folder, then reattach.";
       Paint();
       return INIT_FAILED;
    }

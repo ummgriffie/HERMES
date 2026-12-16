@@ -11,7 +11,7 @@ Load it
   3. Navigator, Expert Advisors, HERMES1. Drag it onto the symbol you want.
   4. In the dialog, tick Allow DLL imports. That is how the EA starts the engine.
   5. Set Engine folder to your copy of the trading_bot folder.
-     On this PC the default is already filled in.
+     There is no default. Each PC sets its own folder.
   6. One chart is one instance. Attach it to another symbol for another instance.
 
 Duplicates
