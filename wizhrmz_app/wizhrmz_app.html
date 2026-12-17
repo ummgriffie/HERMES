@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WizHrmz</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --panel:#0a0a0a; --line:rgba(255,255,255,.14);
+  --text:#f5f5f0; --mute:#c8c6be; --orange:#f59e0b; --up:#22c55e; --down:#ef4444;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,-apple-system,"Segoe UI",sans-serif}
+button,a{font:inherit;color:inherit}
+.retro{font-family:VT323,Consolas,monospace;letter-spacing:1.4px}
+header{display:flex;align-items:center;gap:18px;padding:10px 16px;
+  border-bottom:1px solid var(--line);background:rgba(0,0,0,.9)}
+.brand{display:flex;align-items:center;gap:10px;min-width:180px}
+.brand img{width:36px;height:36px;image-rendering:pixelated;background:#000;border:1px solid var(--line)}
+.brand b{font-size:18px;letter-spacing:-.04em;font-weight:600}
+.brand span{display:block;color:var(--mute);font-size:13px;letter-spacing:.12em}
+.chips{display:flex;gap:8px;flex:1;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#000;
+  padding:6px 10px;min-width:132px}
+.chip b{font-weight:600;font-size:13px}
+.chip small{display:block;color:var(--mute);font-size:11px}
+.dot{width:8px;height:8px;border-radius:50%;background:#555;flex:0 0 8px}
+.dot.on{background:var(--up);box-shadow:0 0 8px var(--up)}
+.dot.warn{background:var(--orange);box-shadow:0 0 8px var(--orange)}
+.dot.off{background:var(--down)}
+nav{display:flex;gap:6px;padding:8px 16px;border-bottom:1px solid var(--line)}
+nav button{background:#000;border:1px solid var(--line);padding:7px 12px;cursor:pointer}
+nav button.on{border-color:var(--orange);color:var(--orange)}
+main{height:calc(100% - 108px)}
+.pane{display:none;height:100%}
+.pane.on{display:block}
+iframe{width:100%;height:100%;border:0;background:#000}
+.sheet{height:100%;overflow:auto;padding:16px 18px 28px}
+.panel{border:1px solid var(--line);background:var(--panel);padding:14px 14px 12px;margin:0 0 12px}
+.label{color:var(--orange);font-size:13px;letter-spacing:.14em;margin-bottom:6px}
+.sub{color:var(--mute);font-size:13px;line-height:1.45}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:11px;letter-spacing:.08em}
+.yes{color:var(--up)} .no{color:var(--down)}
+.btn{background:#000;color:var(--text);border:1px solid var(--orange);padding:7px 12px;cursor:pointer}
+.btn:hover{background:var(--orange);color:#000}
+.btn.ghost{border-color:var(--line);color:var(--mute)}
+.btn.ghost:hover{color:#000;border-color:var(--mute)}
+.msg{min-height:1.2em;margin-top:8px}
+h1{font-size:22px;font-weight:600;letter-spacing:-.03em;margin:0 0 8px}
+input[type=text]{width:100%;max-width:520px;background:#000;color:var(--text);border:1px solid var(--line);padding:8px 10px;font:inherit}
+input[type=text]:focus{outline:none;border-color:var(--orange)}
+.field{margin:0 0 12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="/logo.svg" alt="">
+    <div><b>WizHrmz</b><span class="retro">DASHBOARD</span></div>
+  </div>
+  <div class="chips">
+    <div class="chip" id="chipBot"><i class="dot"></i><div><b>BOT</b><small>--</small></div></div>
+    <div class="chip" id="chipMt5"><i class="dot"></i><div><b>MT5</b><small>--</small></div></div>
+    <div class="chip" id="chipPhone"><i class="dot"></i><div><b>PHONE</b><small>--</small></div></div>
+  </div>
+</header>
+<nav>
+  <button type="button" class="on" data-pane="dash">Dashboard</button>
+  <button type="button" data-pane="ind">Indicators</button>
+  <button type="button" data-pane="phone">Phone link</button>
+  <button type="button" data-pane="conn">Connect</button>
+</nav>
+<main>
+  <section class="pane on" id="dash">
+    <iframe id="frame" title="WizHrmz dashboard" src="about:blank"></iframe>
+  </section>
+  <section class="pane" id="ind">
+    <div class="sheet">
+      <h1>Indicators in MetaTrader</h1>
+      <p class="sub">These are the same tools the bot uses, as chart indicators. They draw only. They do not place trades. The EA is the one that can trade the chart it is dropped on.</p>
+      <div id="indBody"></div>
+    </div>
+  </section>
+  <section class="pane" id="phone">
+    <div class="sheet">
+      <h1>Phone link</h1>
+      <p class="sub">This window and the phone talk to the same bot. Your phone address is <b id="phoneHost">not set</b>. Pair a phone from the dashboard. The access key stays there. It is not shown here.</p>
+      <div class="panel" id="phoneBody"></div>
+      <div class="row">
+        <button class="btn" type="button" id="openPhone">Open phone pairing</button>
+        <button class="btn ghost" type="button" id="openPublic">Open phone address</button>
+      </div>
+      <div class="sub msg" id="phoneMsg"></div>
+    </div>
+  </section>
+  <section class="pane" id="conn">
+    <div class="sheet">
+      <h1>Connect to your bot</h1>
+      <p class="sub">This app shows your own WizHrmz bot. It never holds a broker login or a key. On the PC that runs the bot, leave the bot address as it is. On a Mac, or a second computer, enter the address of the PC or server that runs your bot.</p>
+      <div class="panel">
+        <div class="field"><div class="label">BOT ADDRESS</div><input type="text" id="cfgFeed" placeholder="http://127.0.0.1:8765" spellcheck="false"></div>
+        <div class="field"><div class="label">PHONE ADDRESS</div><input type="text" id="cfgPhone" placeholder="https://your-phone-link" spellcheck="false"></div>
+        <div class="row"><button class="btn" type="button" id="cfgSave">Save and reconnect</button></div>
+        <div class="sub msg" id="cfgMsg"></div>
+        <div class="sub" id="cfgWhere"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+function pane(name){
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.pane === name));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === name));
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => pane(b.dataset.pane)));
+
+function light(el, kind, text){
+  const dot = el.querySelector(".dot");
+  dot.className = "dot " + kind;
+  el.querySelector("small").textContent = text;
+}
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+let dashUrl = "";
+let phoneUrl = "";
+let cfgLoaded = false;
+
+function render(s){
+  const bot = s.bot || {};
+  if(bot.dashboard && bot.dashboard !== dashUrl){
+    dashUrl = bot.dashboard;
+    $("frame").src = dashUrl;
+  }
+  const phone = s.phone || {};
+  phoneUrl = phone.host || "";
+  $("phoneHost").textContent = phoneUrl || "not set";
+  if(!cfgLoaded){
+    $("cfgFeed").value = (s.config && s.config.feed) || "";
+    $("cfgPhone").value = (s.config && s.config.phone) || "";
+    $("cfgWhere").textContent = (s.config && s.config.path) ? "Saved on this computer in " + s.config.path : "";
+    cfgLoaded = true;
+  }
+  if(!bot.feed_up) light($("chipBot"), "off", "Feed down");
+  else if(bot.running) light($("chipBot"), "on", (bot.hermes_positions || 0) + " bot trades");
+  else light($("chipBot"), "warn", bot.switched_off ? "Switched off" : "Feed up, bot off");
+
+  const terms = (s.mt5 && s.mt5.terminals) || [];
+  const compiled = terms.some(t => (t.indicators || []).every(i => i.compiled) && t.ea_compiled);
+  const termOn = terms.some(t => t.running);
+  const charts = terms.reduce((n, t) => n + ((t.charts || []).length), 0);
+  if(!terms.length) light($("chipMt5"), "off", "Not installed");
+  else if(compiled && termOn) light($("chipMt5"), charts ? "on" : "warn", charts ? charts + " on charts" : "Installed, none on a chart");
+  else if(compiled) light($("chipMt5"), "warn", "Installed, MT5 closed");
+  else light($("chipMt5"), "off", "Missing files");
+
+  const shortHost = phoneUrl.replace(/^https?:\/\//, "");
+  if(!phoneUrl) light($("chipPhone"), "off", "Not set");
+  else if(phone.host_up && (phone.gate_up || phone.remote)) light($("chipPhone"), "on", shortHost);
+  else if(phone.host_up || phone.gate_up || phone.tunnel_up) light($("chipPhone"), "warn", "Partial");
+  else light($("chipPhone"), "off", "Down");
+
+  renderIndicators(s);
+  renderPhone(s);
+}
+
+function yn(ok){ return ok ? '<span class="yes">Yes</span>' : '<span class="no">No</span>'; }
+
+function renderIndicators(s){
+  const terms = (s.mt5 && s.mt5.terminals) || [];
+  const ea = (s.mt5 && s.mt5.ea) || [];
+  let html = "";
+  if(!terms.length){
+    html = '<div class="panel"><div class="sub">No MetaTrader 5 data folder with the WizHrmz indicators was found on this computer. Copy the WizHrmz indicators into MetaTrader: File, Open Data Folder, MQL5, Indicators.</div></div>';
+  }
+  terms.forEach(t => {
+    const missing = (t.indicators || []).filter(i => !i.compiled).map(i => i.name);
+    html += '<div class="panel"><div class="label">' + esc(t.label) + '</div>';
+    html += '<div class="sub">Terminal ' + (t.running ? "is open" : "is not open") + ". EA compiled: " + (t.ea_compiled ? "yes" : "no") + ".</div>";
+    html += '<table><thead><tr><th>INDICATOR</th><th>WHAT IT DRAWS</th><th>COMPILED</th></tr></thead><tbody>';
+    (t.indicators || []).forEach(i => {
+      html += "<tr><td>" + esc(i.name) + "</td><td class='sub'>" + esc(i.note) + "</td><td>" + yn(i.compiled) + "</td></tr>";
+    });
+    html += "</tbody></table>";
+    if(missing.length) html += '<div class="sub no">Missing: ' + esc(missing.join(", ")) + "</div>";
+    const charts = t.charts || [];
+    html += '<div class="sub" style="margin-top:8px">' + (charts.length
+      ? "On a chart: " + esc(charts.map(c => c.attached.join(", ")).join(" · "))
+      : "None of these are on a chart in this terminal yet. In Navigator, drag one onto a chart.") + "</div>";
+    if(t.exe) html += '<div class="row" style="margin-top:10px"><button class="btn" type="button" data-exe="' + esc(t.exe) + '">Open ' + esc(t.label) + '</button></div>';
+    html += "</div>";
+  });
+  html += '<div class="panel"><div class="label">EA</div>';
+  if(!ea.length) html += '<div class="sub">No EA status file. Drop WizHrmz onto a chart in MetaTrader, and allow DLL imports, if you want that chart to trade on its own.</div>';
+  ea.forEach(row => {
+    html += '<div class="sub">' + esc(row.text || "status file is empty") + (row.stop_flag ? " Stop flag is present." : "") + "</div>";
+  });
+  html += "</div>";
+  $("indBody").innerHTML = html;
+  $("indBody").querySelectorAll("[data-exe]").forEach(btn => btn.addEventListener("click", () => openMt5(btn.getAttribute("data-exe"), btn)));
+}
+
+function renderPhone(s){
+  const p = s.phone || {};
+  $("phoneBody").innerHTML =
+    '<div class="label">CONNECTION</div>' +
+    '<table><tbody>' +
+    '<tr><td>Phone gate on this PC</td><td>' + yn(p.gate_up) + '</td></tr>' +
+    '<tr><td>Tunnel</td><td>' + yn(p.tunnel_up) + '</td></tr>' +
+    '<tr><td>' + esc(phoneUrl.replace(/^https?:\/\//, "") || "Phone address") + '</td><td>' + yn(p.host_up) + '</td></tr>' +
+    '</tbody></table>' +
+    '<div class="sub" style="margin-top:8px">Closing this window does not stop the bot, MetaTrader, or the phone link.' + (p.remote ? ' The bot runs on another computer, so the gate and tunnel are checked there, not here.' : '') + '</div>';
+}
+
+async function openMt5(exe, btn){
+  btn.disabled = true;
+  try{
+    const res = await fetch("/api/mt5/open", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({exe})});
+    const data = await res.json();
+    btn.textContent = data.ok ? "Opened" : (data.error || "Could not open");
+  }catch(err){
+    btn.textContent = "Could not open";
+  }
+  setTimeout(() => { btn.disabled = false; btn.textContent = btn.textContent === "Opened" ? "Open again" : btn.textContent; }, 1600);
+}
+
+$("openPhone").addEventListener("click", () => {
+  if(dashUrl) $("frame").src = dashUrl.replace(/#.*$/, "") + "#settings";
+  pane("dash");
+});
+$("openPublic").addEventListener("click", () => {
+  if(!phoneUrl){ $("phoneMsg").textContent = "Set your phone address on the Connect tab first."; return; }
+  fetch("/api/open", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({url: phoneUrl})});
+  $("phoneMsg").textContent = "Opened your phone address in the browser. A phone still needs the pairing step on the dashboard.";
+});
+$("cfgSave").addEventListener("click", async () => {
+  $("cfgMsg").textContent = "Saving...";
+  try{
+    const res = await fetch("/api/config", {method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({feed: $("cfgFeed").value.trim(), phone: $("cfgPhone").value.trim()})});
+    const data = await res.json();
+    if(!data.ok){ $("cfgMsg").textContent = data.error || "Not saved"; return; }
+    $("cfgMsg").textContent = "Saved. Reconnecting.";
+    dashUrl = "";
+    tick();
+  }catch(err){
+    $("cfgMsg").textContent = "Not saved";
+  }
+});
+
+async function tick(){
+  try{
+    const res = await fetch("/api/status", {cache:"no-store"});
+    render(await res.json());
+  }catch(err){
+    light($("chipBot"), "off", "App link lost");
+  }
+}
+tick();
+setInterval(tick, 5000);
+</script>
+</body>
+</html>

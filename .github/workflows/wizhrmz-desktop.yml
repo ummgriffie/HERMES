@@ -1,0 +1,41 @@
+name: WizHrmz dashboard app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "wizhrmz_app/**"
+      - ".github/workflows/wizhrmz-desktop.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Icons
+        working-directory: wizhrmz_app
+        run: |
+          python -m pip install --quiet pillow
+          python -c "import base64;open('icon-512.png','wb').write(base64.b64decode(open('icon-512.b64').read()))"
+          python -c "from PIL import Image;i=Image.open('icon-512.png').convert('RGBA');i.save('wizhrmz.icns');i.save('wizhrmz.ico',sizes=[(s,s) for s in (16,32,48,64,128,256)])"
+      - name: Build WizHrmz.app and WizHrmz.dmg
+        working-directory: wizhrmz_app
+        run: bash build_mac.sh
+      - name: Zip the app
+        working-directory: wizhrmz_app/dist
+        run: ditto -c -k --sequesterRsrc --keepParent WizHrmz.app WizHrmz-mac.zip
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=wizhrmz-desktop-${{ github.run_number }}
+          gh release create "$TAG" wizhrmz_app/dist/WizHrmz.dmg wizhrmz_app/dist/WizHrmz-mac.zip \
+            --title "WizHrmz dashboard for Mac (build ${{ github.run_number }})" \
+            --notes "WizHrmz dashboard app for Mac. Unsigned. First open: right-click WizHrmz, then Open."
